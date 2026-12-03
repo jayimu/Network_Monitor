@@ -49,4 +49,4 @@ sudo ./network_monitor -a 5
 | --no-listen | 全局模式隐藏 0.0.0.0 监听端点 |
 | -q | 静默，仅输出命中与汇总 |
 
-UDP 真实对端、TLS SNI、ICMP 需管理员或 root；Windows 需安装 Npcap（见 Releases）。
+UDP 真实对端、TLS SNI、ICMP 需管理员或 root；Windows 需安装 Npcap 1.90（[下载](https://npcap.com/dist/npcap-1.90.exe)）。
