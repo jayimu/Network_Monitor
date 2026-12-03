@@ -1,1 +1,6 @@
 .bun/
+__pycache__/
+*.pyc
+*.o
+.DS_Store
+build/
