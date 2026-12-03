@@ -1,8 +1,10 @@
 # 恶意程序网络行为监控
 
-监控本机 IPv4 外联（TCP / UDP / ICMP），按远程 IP+端口去重，支持对指定 IP / 域名定位并推送飞书告警。
+用于在客户主机上排查恶意 IOC（IP / 域名）对应的外联进程：给定可疑 IP 或域名，工具持续监控本机连接，命中时给出进程 ID、进程名与可执行路径，便于判断是哪个程序在活动，是后门还是定时触发的木马。
 
-域名模式按 TLS SNI 命中，规避 CDN 解析 IP 与实际连接 IP 不一致。
+也适合长时间值守：目标模式命中即打印并可推送飞书，配合周期汇总持续跟踪异常外联；全局模式周期性快照全部外联，用于整体观察。
+
+功能覆盖 TCP / UDP / ICMP，按远程 IP+端口去重；域名模式按 TLS SNI 命中，规避 CDN 解析 IP 与实际连接 IP 不一致导致的漏报。
 
 ## 编译
 
@@ -19,20 +21,14 @@ gcc -o network_monitor network_monitor_linux.c -lpcap -lcurl
 
 ## 运行
 
-Windows（管理员）
-```
-network_monitor.exe -t 1.2.3.4
-network_monitor.exe -t '115.*.*.134'
-network_monitor.exe -d example.com
-network_monitor.exe -a 5
-network_monitor.exe -t 1.2.3.4 -w <webhook> -s 30
-```
+参数在 Windows / Linux / macOS 上一致；Windows 用 `network_monitor.exe`（管理员），Linux / macOS 用 `./network_monitor`（root）。
 
-Linux（root）
 ```
-sudo ./network_monitor -t 1.2.3.4
-sudo ./network_monitor -d example.com
-sudo ./network_monitor -a 5
+network_monitor -t 1.2.3.4
+network_monitor -t '115.*.*.134'
+network_monitor -d example.com
+network_monitor -a 5
+network_monitor -t 1.2.3.4 -w <webhook> -s 30
 ```
 
 ## 参数
