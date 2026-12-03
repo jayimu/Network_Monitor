@@ -24,11 +24,11 @@ gcc -o network_monitor network_monitor_linux.c -lpcap -lcurl
 参数在 Windows / Linux / macOS 上一致；Windows 用 `network_monitor.exe`（管理员），Linux / macOS 用 `./network_monitor`（root）。
 
 ```
-network_monitor -t 1.2.3.4
-network_monitor -t '115.*.*.134'
-network_monitor -d example.com
-network_monitor -a 5
-network_monitor -t 1.2.3.4 -w <webhook> -s 30
+network_monitor -t 1.2.3.4                               # 单个 IP
+network_monitor -t 1.2.3.4 -t 5.6.7.8 -t '115.*.*.134'   # 多个 IP，-t 可重复叠加
+network_monitor -d example.com                           # 域名
+network_monitor -a 5                                     # 全局模式
+network_monitor -t 1.2.3.4 -w <webhook> -s 30            # 命中推送飞书
 ```
 
 ## 参数
